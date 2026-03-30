@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro Pinturerias — Tus ideas toman color</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green:    '#6AB04C',
+              dark:     '#4a7c35',
+              darker:   '#2d5220',
+              light:    '#8cc86a',
+              pale:     '#f0f9eb',
+            }
+          },
+          fontFamily: {
+            nunito: ['Nunito', 'sans-serif'],
+            script: ['Dancing Script', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-nunito text-gray-800 bg-white">
+
+  <!-- ================================================================
+       NAVBAR
+  ================================================================ -->
+  <nav id="navbar" class="py-4 px-6 md:px-12 flex items-center justify-between">
+    <!-- Brand -->
+    <div class="nav-brand flex items-center gap-3 text-white font-extrabold text-lg tracking-wide">
+      <!-- Mini flower -->
+      <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="42" y="12" width="16" height="38" rx="8" fill="#00BCD4" transform="rotate(0,50,50)"/>
+        <rect x="42" y="12" width="16" height="38" rx="8" fill="#2196F3" transform="rotate(45,50,50)"/>
+        <rect x="42" y="12" width="16" height="38" rx="8" fill="#4CAF50" transform="rotate(90,50,50)"/>
+        <rect x="42" y="12" width="16" height="38" rx="8" fill="#FFC107" transform="rotate(135,50,50)"/>
+        <rect x="42" y="12" width="16" height="38" rx="8" fill="#FF9800" transform="rotate(180,50,50)"/>
+        <rect x="42" y="12" width="16" height="38" rx="8" fill="#F44336" transform="rotate(225,50,50)"/>
+        <rect x="42" y="12" width="16" height="38" rx="8" fill="#E91E63" transform="rotate(270,50,50)"/>
+        <rect x="42" y="12" width="16" height="38" rx="8" fill="#9C27B0" transform="rotate(315,50,50)"/>
+      </svg>
+      <span class="nav-brand">centro <span class="font-black">PINTURERIAS</span></span>
+    </div>
+
+    <!-- Links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#cobertura" class="nav-link text-white font-semibold text-sm opacity-85 hover:opacity-100 transition">Cobertura</a>
+      <a href="#franquicias" class="nav-link text-white font-semibold text-sm opacity-85 hover:opacity-100 transition">Franquicias</a>
+      <a href="#contacto" class="nav-cta text-white font-bold text-sm border-2 border-white border-opacity-70 px-5 py-2 rounded-full hover:bg-white hover:text-brand-dark transition">Contacto</a>
+    </div>
+  </nav>
+
+
+  <!-- ================================================================
+       HERO
+  ================================================================ -->
+  <header class="hero-section" style="margin-top: -72px; padding-top: 72px;">
+
+    <!-- Decorative blobs -->
+    <div class="hero-blob" style="width:420px;height:420px;top:-120px;right:-80px;"></div>
+    <div class="hero-blob" style="width:320px;height:320px;bottom:80px;left:-100px;"></div>
+    <div class="hero-blob" style="width:200px;height:200px;top:40%;left:20%;"></div>
+
+    <!-- Content -->
+    <div class="hero-content flex flex-col items-center text-center px-6 z-10 pb-24">
+
+      <!-- Flower logo -->
+      <div class="float-logo mb-8">
+        <svg width="160" height="160" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Centro Pinturerias">
+          <!-- Drop shadow filter -->
+          <defs>
+            <filter id="petal-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(0,0,0,0.2)"/>
+            </filter>
+          </defs>
+          <g filter="url(#petal-shadow)">
+            <rect x="41" y="11" width="18" height="40" rx="9" fill="#00BCD4" transform="rotate(0,50,50)"/>
+            <rect x="41" y="11" width="18" height="40" rx="9" fill="#2196F3" transform="rotate(45,50,50)"/>
+            <rect x="41" y="11" width="18" height="40" rx="9" fill="#4CAF50" transform="rotate(90,50,50)"/>
+            <rect x="41" y="11" width="18" height="40" rx="9" fill="#FFC107" transform="rotate(135,50,50)"/>
+            <rect x="41" y="11" width="18" height="40" rx="9" fill="#FF9800" transform="rotate(180,50,50)"/>
+            <rect x="41" y="11" width="18" height="40" rx="9" fill="#F44336" transform="rotate(225,50,50)"/>
+            <rect x="41" y="11" width="18" height="40" rx="9" fill="#E91E63" transform="rotate(270,50,50)"/>
+            <rect x="41" y="11" width="18" height="40" rx="9" fill="#9C27B0" transform="rotate(315,50,50)"/>
+          </g>
+          <!-- Bright center -->
+          <circle cx="50" cy="50" r="7" fill="white" opacity="0.3"/>
+        </svg>
+      </div>
+
+      <!-- Wordmark -->
+      <div class="text-white leading-none mb-1">
+        <div class="hero-wordmark-main font-black" style="font-size:5rem; letter-spacing:-2px;">centro</div>
+        <div class="font-bold tracking-[0.35em] text-xl uppercase opacity-90">Pinturerias</div>
+      </div>
+
+      <!-- Tagline -->
+      <p class="font-script text-white mt-4" style="font-size:2rem; opacity:0.93; font-family:'Dancing Script',cursive;">
+        Tus ideas toman color
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="flex flex-wrap gap-4 justify-center mt-10">
+        <a href="#contacto"
+           class="bg-white text-brand-dark font-extrabold px-9 py-3.5 rounded-full shadow-xl hover:bg-gray-50 transition text-base">
+          Sumate a la red
+        </a>
+        <a href="#cobertura"
+           class="border-2 border-white border-opacity-80 text-white font-extrabold px-9 py-3.5 rounded-full hover:bg-white hover:bg-opacity-15 transition text-base">
+          Ver cobertura
+        </a>
+      </div>
+    </div>
+
+    <!-- Wave bottom -->
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,45 C240,90 480,0 720,45 C960,90 1200,0 1440,45 L1440,90 L0,90 Z" fill="white"/>
+      </svg>
+    </div>
+  </header>
+
+
+  <!-- ================================================================
+       STATS
+  ================================================================ -->
+  <section class="bg-white py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-12 reveal">
+        <span class="section-tag">Pinturerias del Centro</span>
+        <h2 class="text-3xl md:text-4xl font-black text-gray-800 mt-2">
+          Una red en constante crecimiento
+        </h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto">
+          Números que reflejan la confianza de clientes y franquiciados en todo el país.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Clientes -->
+        <div class="stat-card bg-brand-pale reveal reveal-delay-1">
+          <div class="text-5xl mb-4">🏪</div>
+          <div class="stat-number text-brand-green counter" data-target="67">0</div>
+          <div class="text-gray-600 font-bold text-lg mt-2">Clientes</div>
+          <div class="text-gray-400 text-sm mt-1">Franquiciados activos</div>
+        </div>
+
+        <!-- Puntos de Venta -->
+        <div class="stat-card bg-brand-dark reveal reveal-delay-2">
+          <div class="text-5xl mb-4">📍</div>
+          <div class="stat-number text-white counter" data-target="152">0</div>
+          <div class="text-green-200 font-bold text-lg mt-2">Puntos de Venta</div>
+          <div class="text-green-300 text-sm mt-1">A lo largo del país</div>
+        </div>
+
+        <!-- Localidades -->
+        <div class="stat-card bg-brand-pale reveal reveal-delay-3">
+          <div class="text-5xl mb-4">🗺️</div>
+          <div class="stat-number text-brand-green counter" data-target="92">0</div>
+          <div class="text-gray-600 font-bold text-lg mt-2">Localidades</div>
+          <div class="text-gray-400 text-sm mt-1">Presencia nacional</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       NATIONAL COVERAGE
+  ================================================================ -->
+  <section id="cobertura" class="bg-gray-50 py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-14 reveal">
+        <span class="section-tag">Expansión nacional</span>
+        <h2 class="text-3xl md:text-4xl font-black text-gray-800 mt-2">
+          Cubrimiento a nivel Nacional
+        </h2>
+        <p class="text-gray-500 mt-3">
+          Presentes en <strong class="text-brand-green">16 provincias</strong> de la República Argentina
+        </p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+
+        <!-- Argentina SVG Map -->
+        <div class="map-container w-full lg:w-2/5 flex justify-center reveal reveal-delay-1">
+          <svg viewBox="0 0 220 450" class="w-64 md:w-72 lg:w-80 drop-shadow-lg"
+               xmlns="http://www.w3.org/2000/svg" aria-label="Mapa de Argentina con provincias destacadas">
+
+            <!-- Country fill -->
+            <path d="
+              M 65,10
+              L 148,10
+              L 165,28
+              L 172,50
+              C 174,64 166,75 160,83
+              L 156,97
+              L 166,109
+              L 174,124
+              L 172,148
+              L 164,172
+              L 156,196
+              L 148,220
+              L 140,246
+              L 132,272
+              L 124,298
+              L 116,324
+              L 108,350
+              L 100,374
+              L 95,396
+              C 92,410 88,420 88,424
+              C 88,420 84,410 82,396
+              L 78,374
+              L 76,350
+              L 76,324
+              L 75,298
+              L 74,272
+              L 74,246
+              L 73,220
+              L 73,196
+              L 72,172
+              L 70,148
+              L 68,124
+              L 67,97
+              L 65,72
+              L 65,46
+              Z"
+              fill="#d4edba" stroke="#6AB04C" stroke-width="1.5" stroke-linejoin="round"/>
+
+            <!-- ---- Province markers (pulse dots) ---- -->
+            <!-- Formosa -->
+            <circle class="map-pulse" cx="115" cy="38" r="4.5" fill="#6AB04C"/>
+            <!-- Chaco -->
+            <circle class="map-pulse" cx="132" cy="58" r="4.5" fill="#6AB04C"/>
+            <!-- Misiones -->
+            <circle class="map-pulse" cx="164" cy="72" r="4.5" fill="#6AB04C"/>
+            <!-- Catamarca -->
+            <circle class="map-pulse" cx="80" cy="105" r="4.5" fill="#6AB04C"/>
+            <!-- La Rioja -->
+            <circle class="map-pulse" cx="78" cy="128" r="4.5" fill="#6AB04C"/>
+            <!-- Entre Ríos -->
+            <circle class="map-pulse" cx="150" cy="156" r="4.5" fill="#6AB04C"/>
+            <!-- Santa Fe -->
+            <circle class="map-pulse" cx="136" cy="168" r="4.5" fill="#6AB04C"/>
+            <!-- Córdoba -->
+            <circle class="map-pulse" cx="116" cy="170" r="4.5" fill="#6AB04C"/>
+            <!-- San Juan -->
+            <circle class="map-pulse" cx="74" cy="152" r="4.5" fill="#6AB04C"/>
+            <!-- Mendoza -->
+            <circle class="map-pulse" cx="73" cy="175" r="4.5" fill="#6AB04C"/>
+            <!-- San Luis -->
+            <circle class="map-pulse" cx="102" cy="192" r="4.5" fill="#6AB04C"/>
+            <!-- La Pampa -->
+            <circle class="map-pulse" cx="108" cy="215" r="4.5" fill="#6AB04C"/>
+            <!-- Buenos Aires -->
+            <circle class="map-pulse" cx="144" cy="222" r="4.5" fill="#6AB04C"/>
+            <!-- CABA (star) -->
+            <circle class="map-pulse" cx="153" cy="208" r="4.5" fill="#4a7c35"/>
+            <!-- Neuquén -->
+            <circle class="map-pulse" cx="78" cy="248" r="4.5" fill="#6AB04C"/>
+            <!-- Santa Cruz -->
+            <circle class="map-pulse" cx="96" cy="355" r="4.5" fill="#6AB04C"/>
+
+            <!-- Legend -->
+            <circle cx="72" cy="438" r="5" fill="#6AB04C"/>
+            <text x="82" y="442" font-size="10" fill="#4a7c35" font-family="Nunito,sans-serif" font-weight="700">Provincias con presencia</text>
+          </svg>
+        </div>
+
+        <!-- Province list -->
+        <div class="w-full lg:w-3/5 reveal reveal-delay-2">
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 bg-brand-pale rounded-xl flex items-center justify-center text-xl">📌</div>
+              <div>
+                <div class="font-black text-gray-800 text-lg">16 Provincias</div>
+                <div class="text-gray-400 text-sm">Cobertura en todo el territorio nacional</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="province-badge"><span class="province-dot"></span>Buenos Aires</div>
+              <div class="province-badge"><span class="province-dot"></span>C.A.B.A.</div>
+              <div class="province-badge"><span class="province-dot"></span>Catamarca</div>
+              <div class="province-badge"><span class="province-dot"></span>Chaco</div>
+              <div class="province-badge"><span class="province-dot"></span>Córdoba</div>
+              <div class="province-badge"><span class="province-dot"></span>Entre Ríos</div>
+              <div class="province-badge"><span class="province-dot"></span>Formosa</div>
+              <div class="province-badge"><span class="province-dot"></span>La Pampa</div>
+              <div class="province-badge"><span class="province-dot"></span>La Rioja</div>
+              <div class="province-badge"><span class="province-dot"></span>Mendoza</div>
+              <div class="province-badge"><span class="province-dot"></span>Misiones</div>
+              <div class="province-badge"><span class="province-dot"></span>Neuquén</div>
+              <div class="province-badge"><span class="province-dot"></span>Santa Cruz</div>
+              <div class="province-badge"><span class="province-dot"></span>Santa Fe</div>
+              <div class="province-badge"><span class="province-dot"></span>San Juan</div>
+              <div class="province-badge"><span class="province-dot"></span>San Luis</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       WHY CENTRO PINTURERIAS (Franquicias)
+  ================================================================ -->
+  <section id="franquicias" class="py-20 px-6" style="background: linear-gradient(135deg, #6AB04C 0%, #4a7c35 100%);">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-14 reveal">
+        <span class="inline-block bg-white bg-opacity-20 text-white text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-4">
+          Franquicias
+        </span>
+        <h2 class="text-3xl md:text-4xl font-black text-white">
+          ¿Por qué elegir Centro Pinturerias?
+        </h2>
+        <p class="text-green-100 mt-3 max-w-xl mx-auto">
+          Más de dos décadas de experiencia en el mercado de pinturas nos convierten en el socio ideal para tu negocio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">🎨</div>
+          <h3 class="text-xl font-black text-white mb-3">Marca Reconocida</h3>
+          <p class="text-green-100 text-sm leading-relaxed">
+            Una identidad visual sólida y un nombre que genera confianza en todo el país. Tus clientes ya nos conocen.
+          </p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">🌐</div>
+          <h3 class="text-xl font-black text-white mb-3">Red Nacional</h3>
+          <p class="text-green-100 text-sm leading-relaxed">
+            152 puntos de venta en 92 localidades. Formá parte de la red de pinturerias más extensa de Argentina.
+          </p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon">🤝</div>
+          <h3 class="text-xl font-black text-white mb-3">Soporte Integral</h3>
+          <p class="text-green-100 text-sm leading-relaxed">
+            Acompañamiento permanente en capacitación, marketing y operaciones para que tu franquicia crezca.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       CONTACT
+  ================================================================ -->
+  <section id="contacto" class="bg-white py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-12 reveal">
+        <span class="section-tag">Contacto</span>
+        <h2 class="text-3xl md:text-4xl font-black text-gray-800 mt-2">
+          Sumate a nuestra red
+        </h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto">
+          Completá el formulario y un asesor se comunicará con vos para contarte todo sobre nuestra franquicia.
+        </p>
+      </div>
+
+      <div class="max-w-2xl mx-auto bg-gray-50 rounded-3xl p-8 md:p-10 shadow-sm border border-gray-100 reveal reveal-delay-1">
+        <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div class="form-group">
+              <label for="nombre">Nombre y apellido</label>
+              <input id="nombre" name="nombre" type="text" class="form-input" placeholder="Ej: Juan García" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" class="form-input" placeholder="tucorreo@email.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp</label>
+              <input id="telefono" name="telefono" type="tel" class="form-input" placeholder="+54 9 11 1234-5678" />
+            </div>
+
+            <div class="form-group">
+              <label for="provincia">Provincia</label>
+              <select id="provincia" name="provincia" class="form-input">
+                <option value="">Seleccioná tu provincia</option>
+                <option>Buenos Aires</option>
+                <option>C.A.B.A.</option>
+                <option>Catamarca</option>
+                <option>Chaco</option>
+                <option>Córdoba</option>
+                <option>Entre Ríos</option>
+                <option>Formosa</option>
+                <option>La Pampa</option>
+                <option>La Rioja</option>
+                <option>Mendoza</option>
+                <option>Misiones</option>
+                <option>Neuquén</option>
+                <option>San Juan</option>
+                <option>San Luis</option>
+                <option>Santa Cruz</option>
+                <option>Santa Fe</option>
+                <option>Otra</option>
+              </select>
+            </div>
+
+            <div class="form-group md:col-span-2">
+              <label for="mensaje">Mensaje (opcional)</label>
+              <textarea id="mensaje" name="mensaje" class="form-input" rows="3"
+                        placeholder="Contanos sobre tu interés en la franquicia..."></textarea>
+            </div>
+
+          </div>
+
+          <div class="mt-6">
+            <button type="submit" class="btn-primary">
+              Enviar consulta →
+            </button>
+          </div>
+
+          <p class="text-center text-gray-400 text-xs mt-4">
+            Tus datos son confidenciales y no serán compartidos con terceros.
+          </p>
+        </form>
+
+        <!-- Success message (hidden by default) -->
+        <div id="formSuccess" class="hidden text-center py-8">
+          <div class="text-6xl mb-4">🎨</div>
+          <h3 class="text-2xl font-black text-brand-green mb-2">¡Gracias por contactarnos!</h3>
+          <p class="text-gray-500">Un asesor se comunicará con vos a la brevedad.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer style="background: #2d5220;" class="py-12 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+        <!-- Logo & tagline -->
+        <div class="flex flex-col items-center md:items-start gap-3">
+          <div class="flex items-center gap-3">
+            <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect x="42" y="12" width="16" height="38" rx="8" fill="#00BCD4" transform="rotate(0,50,50)"/>
+              <rect x="42" y="12" width="16" height="38" rx="8" fill="#2196F3" transform="rotate(45,50,50)"/>
+              <rect x="42" y="12" width="16" height="38" rx="8" fill="#4CAF50" transform="rotate(90,50,50)"/>
+              <rect x="42" y="12" width="16" height="38" rx="8" fill="#FFC107" transform="rotate(135,50,50)"/>
+              <rect x="42" y="12" width="16" height="38" rx="8" fill="#FF9800" transform="rotate(180,50,50)"/>
+              <rect x="42" y="12" width="16" height="38" rx="8" fill="#F44336" transform="rotate(225,50,50)"/>
+              <rect x="42" y="12" width="16" height="38" rx="8" fill="#E91E63" transform="rotate(270,50,50)"/>
+              <rect x="42" y="12" width="16" height="38" rx="8" fill="#9C27B0" transform="rotate(315,50,50)"/>
+            </svg>
+            <div class="text-white">
+              <div class="font-black text-xl leading-none">centro</div>
+              <div class="text-xs font-bold tracking-widest uppercase text-green-300">Pinturerias</div>
+            </div>
+          </div>
+          <p class="font-script text-green-300 text-lg" style="font-family:'Dancing Script',cursive;">
+            Tus ideas toman color
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div class="flex flex-col md:flex-row gap-4 md:gap-8 text-center">
+          <a href="#cobertura" class="footer-link">Cobertura</a>
+          <a href="#franquicias" class="footer-link">Franquicias</a>
+          <a href="#contacto" class="footer-link">Contacto</a>
+        </div>
+
+        <!-- Social -->
+        <div class="flex gap-4">
+          <a href="#" aria-label="Facebook" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-white hover:bg-opacity-20 transition text-sm font-bold">f</a>
+          <a href="#" aria-label="Instagram" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-white hover:bg-opacity-20 transition text-lg">📷</a>
+          <a href="#" aria-label="WhatsApp" class="w-10 h-10 bg-white bg-opacity-10 rounded-full flex items-center justify-center text-white hover:bg-opacity-20 transition text-lg">💬</a>
+        </div>
+      </div>
+
+      <div class="border-t border-white border-opacity-10 mt-8 pt-6 text-center">
+        <p class="text-green-400 text-xs">
+          © 2024 Centro Pinturerias. Todos los derechos reservados.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+  ================================================================ -->
+  <script>
+    /* ---- Navbar scroll effect ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    /* ---- Scroll reveal ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ---- Counter animation ---- */
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target;
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(c => counterObserver.observe(c));
+
+    /* ---- Contact form ---- */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+    }
+
+    /* ---- Smooth anchor scroll ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
