@@ -50,9 +50,9 @@ Descartar o advertir: promesas de salud, cosmética o alimentos sin habilitació
 | Fuente | Para qué | Límite |
 |---|---|---|
 | WebSearch con `allowed_domains: ["mercadolibre.com.ar"]` | Precios y vendidos | Puede estar desactualizado |
-| Páginas de Mercado Libre | Verificar la publicación | Requiere que la red permita el dominio; puede bloquear robots |
-| API oficial de Mercado Libre | Más vendidos por categoría, cuenta propia | Pide app y token; hay reportes de 403 en la búsqueda de publicaciones ajenas |
-| Apify | Extraer listados | Plan gratis con crédito mensual; revisar el costo del extractor antes de correrlo |
+| Páginas de listados de Mercado Libre | Verificar publicaciones | Probado el 23/12/2026: 403 desde la nube |
+| API oficial de Mercado Libre | Categoría de un producto (`/sites/MLA/domain_discovery/search?q=`), sin clave | Probado el 23/12/2026 sin token: la búsqueda, el catálogo y las tendencias dan 403. Los más vendidos (`/highlights`) piden token, que dura 6 horas; hay reportes de que también se bloquea |
+| Apify, `topapi/mercadolibre-scraper` | Precio, vendidos y vendedor por publicación | Pide cuenta y token. USD 0,00045 por publicación el 23/12/2026; plan gratis de USD 5 por mes. Sin probar. Poner un límite de resultados |
 | Captura del usuario | Costos de Dropi, vendidos | La más confiable para costos |
 
 Las claves nunca van en el repositorio ni en el chat.
