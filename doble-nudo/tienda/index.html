@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doble Nudo</title>
+<meta name="claude:search" content="Tienda de Doble Nudo, pañuelos estampados de 70 por 70 que se venden de a tres. La persona elige un trío, ve cinco formas de usarlo y arma su pedido para enviar por mensaje. Página rosa, naranja y azul con pañuelos ilustrados.">
+<meta name="description" content="Tres pañuelos estampados de 70×70 con envío incluido. Para el pelo, la cintura, el cuello, la cartera o de top.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--rosa:light-dark(#ffc2dc,#4a1836);--ink:light-dark(#1a1230,#ffe6f1);--bg:light-dark(#fff,#160d22);--azul:#1c3fd6;--nar:light-dark(#ff6a2b,#b93f0c);--btn:light-dark(#1a1230,#ffc2dc);--btnt:light-dark(#fff,#1a1230);--err:light-dark(#a82a00,#ffab85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Figtree,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(33px,5vw,54px)}h2{font-size:clamp(25px,3.2vw,38px)}h3{font-size:20px}p{margin:0;max-width:60ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+header{background:var(--rosa)}nav{display:flex;align-items:center;gap:12px;padding:18px max(5vw,16px);font:800 19px Unbounded,sans-serif}nav svg{width:46px;display:block}nav a{margin-left:auto;font:700 16px Figtree,sans-serif;color:inherit;padding:10px 0}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;padding-top:10px}.hero>div:first-child{display:grid;gap:20px;justify-items:start}.hero svg{width:100%;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:0;border-radius:10px;background:var(--btn);color:var(--btnt);font:700 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}.btn:disabled{opacity:.45}:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}.g article{display:grid;gap:12px;align-content:start}.pic{background:var(--rosa);border-radius:10px;padding:14%}.g article:nth-child(2) .pic{background:var(--nar)}.g article:nth-child(3) .pic{background:var(--azul)}.pic svg{display:block;width:100%}
+.price{font:800 24px Unbounded,sans-serif}.step{display:flex;align-items:center;gap:8px}.step button{width:46px;height:46px;border-radius:10px;border:2px solid var(--ink);background:none;color:inherit;font:700 22px Figtree;cursor:pointer}.step output{width:36px;text-align:center;font-weight:700}
+.azul{background:var(--azul);color:#fff}.usos{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin:28px 0 0;padding:0;list-style:none}.usos b{display:block;font:800 18px Unbounded,sans-serif;margin-bottom:6px}
+.rosa{background:var(--rosa)}.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:500}input{font:16px Figtree,sans-serif;min-height:48px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);width:100%}#sum{white-space:pre-line;font-weight:700;margin:18px 0}#msg{color:var(--err);font-weight:700;min-height:1.5em}
+details{border-top:2px solid var(--ink);padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:30px}details p{margin-top:8px}
+@media(max-width:860px){.hero,.two,.g{grid-template-columns:minmax(0,1fr)}.usos{grid-template-columns:repeat(2,1fr)}.pic{padding:6% 20%}}
+</style></head><body>
+<header><nav><span id="logo"></span>Doble Nudo<a href="#pedido">Pedido (<span id="cnt">0</span>)</a></nav><div class="band hero in"><div><h1>Tres pañuelos, todo el verano</h1><p>Pañuelos estampados de 70×70 que cambian cualquier look básico. Vienen de a tres, con el envío incluido.</p><a class="btn" href="#trios">Elegir mi trío</a></div><div id="hero"></div></div></header>
+<main><section class="band" id="trios"><div class="in"><h2>Elegí tu trío</h2><div class="g" id="grid"></div><p id="nota" style="margin-top:20px;font-size:15px">Imágenes ilustrativas de cada paleta. Te mandamos fotos de los estampados disponibles antes de confirmar el pedido.</p></div></section>
+<section class="band azul"><div class="in"><h2>Cinco formas de atarlo</h2><ul class="usos"><li><b>Pelo</b>Doblado en franja, alrededor de una cola baja.</li><li><b>Cintura</b>Sobre el pantalón, con el nudo al costado.</li><li><b>Cuello</b>Enrollado y con nudo corto adelante.</li><li><b>Cartera</b>Envuelto en la manija, terminado en moño.</li><li><b>Cabeza</b>En triángulo, atado en la nuca.</li></ul></div></section>
+<section class="band rosa" id="pedido"><div class="in two"><div><h2>Tu pedido</h2><p id="sum"></p><p>Pagás por transferencia. Primero te confirmamos stock y estampados.</p></div><form id="f"><label>Nombre<input id="nombre" autocomplete="given-name" required></label><label>Código postal<input id="cp" autocomplete="postal-code" required></label><button class="btn" id="go">Armar mi pedido</button><p id="msg" role="status"></p></form></div></section>
+<section class="band"><div class="in"><h2 style="margin-bottom:20px">Antes de comprar</h2><details open><summary>¿Son de seda?</summary><p>No los vendemos como seda. Te pasamos la composición exacta antes de que pagues.</p></details><details><summary>¿Cuánto tarda?</summary><p>Depende de tu código postal. Te damos el plazo antes de que pagues.</p></details><details id="arrepentimiento" open><summary>Botón de arrepentimiento</summary><p>Tenés 10 días corridos desde que lo recibís para devolverlo, sin costo para vos.</p></details></div></section></main>
+<script src="art.js"></script><script>{
+// ---- Completar antes de vender ----
+const WHATSAPP = '';   // ej. '54911XXXXXXXX'. Vacío: el pedido se copia al portapapeles.
+const PRECIO = 33900;  // trío con envío incluido. Ajustar con la calculadora del plan.
+const TRIOS = [['citrico','Trío Cítrico','Naranjas y rosas para el jean y la remera blanca.'],['mar','Trío Mar','Azules y blancos, para la playa y después.'],['noche','Trío Noche','Oscuros con contraste, para salir.']];
+// -----------------------------------
+const $ = i => document.getElementById(i), $$ = v => '$' + v.toLocaleString('es-AR'); let q = {}; try { q = JSON.parse(localStorage.getItem('dn-cart')) || {} } catch {}
+$('logo').innerHTML = ART.logo(); $('hero').innerHTML = ART.nudo('citrico');
+$('grid').innerHTML = TRIOS.map(([id, n, d]) => `<article><div class="pic">${ART.cuadrado(id)}</div><h3>${n}</h3><p>${d}</p><div class="price">${$$(PRECIO)}</div><div class="step"><button data-k="${id}" data-d="-1" aria-label="Quitar ${n}">−</button><output id="q-${id}">0</output><button data-k="${id}" data-d="1" aria-label="Agregar ${n}">+</button></div></article>`).join('');
+const N = () => TRIOS.reduce((s, [id]) => s + (q[id] || 0), 0), L = () => TRIOS.filter(([id]) => q[id]).map(([id, n]) => `${q[id]} × ${n}`).join('\n');
+const draw = () => { TRIOS.forEach(([id]) => $('q-' + id).textContent = q[id] || 0); $('cnt').textContent = N(); $('sum').textContent = N() ? `${L()}\nTotal: ${$$(N() * PRECIO)}, envío incluido` : 'Todavía no elegiste ningún trío.'; $('go').disabled = !N(); try { localStorage.setItem('dn-cart', JSON.stringify(q)) } catch {} };
+$('grid').onclick = e => { const b = e.target.closest('button'); if (b) { q[b.dataset.k] = Math.min(20, Math.max(0, (q[b.dataset.k] || 0) + +b.dataset.d)); draw() } };
+$('f').onsubmit = async e => { e.preventDefault(); const t = `Hola, Doble Nudo. Quiero:\n${L()}\nTotal: ${$$(N() * PRECIO)}\nNombre: ${$('nombre').value}\nCódigo postal: ${$('cp').value}`;
+  if (WHATSAPP) { $('msg').innerHTML = `<a style="color:inherit" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}">Abrir WhatsApp y enviar el pedido</a>`; return }
+  try { await navigator.clipboard.writeText(t); $('msg').textContent = 'Copiamos tu pedido. Falta que lo mandes por mensaje.' } catch { $('msg').textContent = t } };
+draw(); const h = window.claude?.hot; h?.snapshot?.(() => ({ q, n: $('nombre').value, c: $('cp').value })); const start = d => { if (d?.q) { q = d.q; $('nombre').value = d.n || ''; $('cp').value = d.c || ''; draw() } }; h?.ready ? h.ready(start) : start(h?.data);
+}</script></body></html>

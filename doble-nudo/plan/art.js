@@ -1,0 +1,17 @@
+// Ilustraciones de Doble Nudo: ART.nudo(estampa) y ART.cuadrado(estampa) devuelven SVG.
+const ART = (() => { let n = 0;
+  const P = {
+    citrico: id => `<pattern id="${id}" width="74" height="74" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="74" height="74" fill="#ffc2dc"/><g transform="translate(26 26)"><circle r="23" fill="#ff6a2b"/><circle r="18" fill="#fff"/>${[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a})" d="M0-2L-7-14Q0-19 7-14Z" fill="#ff8f3d"/>`).join('')}</g><path d="M54 62q8-16 18-8q-4 14-18 8" fill="#1c3fd6"/></pattern>`,
+    mar: id => `<pattern id="${id}" width="60" height="40" patternUnits="userSpaceOnUse"><rect width="60" height="40" fill="#1c3fd6"/><path d="M0 12q15-16 30 0t30 0" fill="none" stroke="#fff" stroke-width="6"/><path d="M0 32q15-16 30 0t30 0" fill="none" stroke="#ffc2dc" stroke-width="6"/></pattern>`,
+    noche: id => `<pattern id="${id}" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="64" height="64" fill="#1a1230"/><rect width="32" height="32" fill="#ff6a2b"/><rect x="32" y="32" width="32" height="32" fill="#ff6a2b"/><circle cx="48" cy="16" r="8" fill="#ffc2dc"/><circle cx="16" cy="48" r="8" fill="#ffc2dc"/></pattern>` };
+  const borde = { citrico: '#ff6a2b', mar: '#ffc2dc', noche: '#ffc2dc' };
+  const nudo = e => { const k = 'n' + n++, b = borde[e], f = `fill="url(#${k})" stroke="${b}" stroke-width="9" stroke-linejoin="round"`;
+    return `<svg viewBox="0 0 560 520" role="img" aria-label="Ilustración de un pañuelo estampado atado con un nudo"><defs>${P[e](k)}</defs>
+<path d="M262 236C214 300 176 380 96 476L214 498C262 420 288 330 300 250Z" ${f}/><path d="M298 236C340 310 392 372 478 440L390 506C326 440 284 340 268 250Z" ${f}/>
+<path d="M150 446C200 380 240 310 272 250M398 470C350 400 312 330 290 252" fill="none" stroke="#1a1230" stroke-width="7" opacity=".22" stroke-linecap="round"/>
+<path d="M256 214C190 110 96 62 42 92C4 116 14 246 58 276C110 306 200 282 258 244Z" ${f}/><path d="M304 214C368 104 462 54 516 86C556 112 546 240 504 272C452 304 362 284 302 244Z" ${f}/>
+<path d="M250 222C196 196 140 190 84 206M252 236C206 236 160 246 120 262M310 222C366 194 420 188 478 202M308 236C356 238 400 246 440 260" fill="none" stroke="#1a1230" stroke-width="8" opacity=".25" stroke-linecap="round"/>
+<path d="M240 196Q280 172 322 196Q340 230 320 268Q280 290 242 268Q222 230 240 196Z" ${f}/><path d="M262 202Q250 232 264 264M298 200Q310 232 298 266" fill="none" stroke="#1a1230" stroke-width="7" opacity=".28" stroke-linecap="round"/></svg>` };
+  const cuadrado = e => { const k = 'c' + n++, b = borde[e]; return `<svg viewBox="0 0 300 300" role="img" aria-label="Ilustración de un pañuelo cuadrado"><defs>${P[e](k)}</defs><g transform="rotate(-5 150 150)"><rect x="32" y="38" width="244" height="244" rx="5" fill="#1a1230" opacity=".2"/><rect x="26" y="28" width="244" height="244" rx="5" fill="${b}"/><rect x="46" y="48" width="204" height="204" fill="url(#${k})"/><path d="M270 214L212 272H265Q270 272 270 267Z" fill="#fff" stroke="${b}" stroke-width="4"/></g></svg>` };
+  const logo = (c = 'currentColor') => `<svg viewBox="0 0 64 40" aria-hidden="true" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round"><path d="M32 20C22 2 6 2 6 14S22 34 32 20C42 2 58 2 58 14S42 34 32 20Z"/><path d="M29 23L20 37M35 23L44 37" stroke-linecap="round"/></svg>`;
+  return { nudo, cuadrado, logo } })();
